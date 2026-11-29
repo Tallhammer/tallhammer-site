@@ -1,0 +1,34 @@
+---
+/**
+ * Knotline's mark (mark B, the over-under knot), drawn as in the product
+ * (PLMForge apps/web/src/ui/BrandMark.tsx). The gap strokes take the tile's
+ * colour, which is what makes the cord pass over itself.
+ */
+interface Props { size?: number; class?: string }
+const { size = 28, class: className = '' } = Astro.props;
+const CORD = 'M3 22 C8 22 12 19 12 14 C12 10 7 10 7 14 C7 19 11 22 16 22 C21 22 25 19 25 14 C25 10 20 10 20 14 C20 19 24 22 27 22';
+const CROSSINGS = ['M7 14 C7 19 11 22 16 22', 'M20 14 C20 19 24 22 27 22'];
+---
+<span class={`mark ${className}`} style={`--s:${size}px`} aria-hidden="true">
+  <svg viewBox="0 0 32 32" fill="none" stroke-width="2.4">
+    <path d={CORD} class="ink" stroke-linecap="round" stroke-linejoin="round" />
+    {CROSSINGS.map((d) => (
+      <g>
+        <path d={d} class="gap" stroke-width="5.6" />
+        <path d={d} class="ink" stroke-linecap="round" />
+      </g>
+    ))}
+    <circle cx="28.6" cy="22" r="2.3" class="dot" />
+  </svg>
+</span>
+<style>
+  .mark {
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    width: var(--s); height: var(--s); border-radius: calc(var(--s) * 0.23);
+    background: var(--mark-tile);
+  }
+  .mark svg { width: 86%; height: 86%; }
+  .ink { stroke: var(--mark-ink); }
+  .gap { stroke: var(--mark-tile); }
+  .dot { fill: var(--signal); }
+</style>

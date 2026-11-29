@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import TallhammerLogo from '../components/TallhammerLogo.astro';
+---
+<Base title="Page not found · Tallhammer" description="This page doesn't exist.">
+  <main class="nf">
+    <TallhammerLogo height={36} />
+    <h1>Nothing to hammer here.</h1>
+    <p>The page you were looking for doesn't exist.</p>
+    <a class="btn btn-primary" href="/">Back to tallhammer.com</a>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; padding: 16px; }
+  h1 { font-size: 36px; margin-top: 12px; }
+  p { color: var(--muted); }
+</style>
