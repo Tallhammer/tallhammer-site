@@ -11,9 +11,12 @@ npm run build    # static site in dist/
 ```
 
 - Page: `src/pages/index.astro`. Web3Forms key for the contact form: `src/site.ts`.
-- Brand: the Tallhammer wordmark (`src/components/TallhammerLogo.astro`), Manrope (bundled, SIL OFL) and the
-  palette in `src/styles/global.css`, shared with knotline.io. Tallhammer orange is the wordmark's dot. The Knotline
-  section uses the Knotline mark (`src/components/Mark.astro`) with the "knotline by Tallhammer" lockup.
+- Brand: follows the Tallhammer Brand Kit v1_4. The wordmark and app icons are the kit's own files in
+  `public/brand` (never retyped), shown by `src/components/Wordmark.astro`: Light version on light grounds, Dark on
+  dark. Inter is the only typeface (bundled via `@fontsource-variable/inter`). Palette in `src/styles/global.css`:
+  black, white, Night, Steel, Mist; Hammer Orange (light) and Ember (dark) only for the period and small accents.
+- The Knotline section keeps Knotline's own brand: its mark (`src/components/Mark.astro`) and Manrope wordmark
+  (`public/fonts`, SIL OFL), endorsed "by" the Dark Tallhammer wordmark.
 
 ## Hosting
 

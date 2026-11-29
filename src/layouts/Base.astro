@@ -12,16 +12,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
-    <link rel="preload" href="/fonts/Manrope-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
-    <meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14213A" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/brand/Tallhammer_AppIcon_Dark_v1_0.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/brand/Tallhammer_AppIcon_Light_v1_0.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+    <link rel="apple-touch-icon" href="/brand/Tallhammer_AppIcon_Dark_v1_0.png" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Tallhammer" />
+    <meta property="og:image" content={new URL('/brand/Tallhammer_AppIcon_Dark_v1_0.png', Astro.site)} />
   </head>
   <body>
     <slot />

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
-import TallhammerLogo from '../components/TallhammerLogo.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { WEB3FORMS_ACCESS_KEY } from '../site';
 
 const values = [
@@ -23,7 +23,7 @@ const parts = [
 >
   <header class="top">
     <div class="wrap top-row">
-      <a href="/" class="brand" aria-label="Tallhammer home"><TallhammerLogo height={22} /></a>
+      <a href="/" class="brand" aria-label="Tallhammer home"><Wordmark height={36} /></a>
       <nav aria-label="Main">
         <a href="#about">About</a>
         <a href="#knotline">Knotline</a>
@@ -36,7 +36,7 @@ const parts = [
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Tallhammer LLC</p>
-        <h1>Software for the people who <span class="accent">make things.</span></h1>
+        <h1>Software for the people who make things</h1>
         <p class="lede">
           Tallhammer builds tools for engineering teams. Our first product is Knotline, product lifecycle management
           that keeps parts, BOMs and engineering changes in one record, on a server only your team can reach.
@@ -70,7 +70,7 @@ const parts = [
             <Mark size={44} />
             <span class="brand-text">
               <span class="wordmark">knotline</span>
-              <span class="endorse">by <TallhammerLogo height={10} /></span>
+              <span class="endorse">by <Wordmark height={20} on="dark" /></span>
             </span>
           </a>
           <h2>Product data, tied down.</h2>
@@ -120,7 +120,7 @@ const parts = [
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <TallhammerLogo height={16} class="foot-logo" />
+      <Wordmark height={28} />
       <p>© {new Date().getFullYear()} Tallhammer LLC. SOLIDWORKS is a trademark of Dassault Systèmes.</p>
     </div>
   </footer>
@@ -156,79 +156,88 @@ const parts = [
 <style>
   /* Header */
   .top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule);
+    position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule);
   }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-  .brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
-  nav { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--ink); }
-  nav .nav-cta { color: var(--btn-fg); background: var(--btn-bg); padding: 7px 14px; border-radius: 8px; }
-  nav .nav-cta:hover { color: var(--btn-fg); }
+  /* The wordmark file carries its own clear space, so pull it back to line up with the page edge. */
+  .brand { display: inline-flex; align-items: center; text-decoration: none; margin-left: -7px; }
+  nav { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; }
+  nav a { text-decoration: none; color: var(--ink); padding: 8px 10px; border-radius: 6px; }
+  nav a:hover { background: var(--panel); }
+  nav .nav-cta { color: var(--btn-fg); background: var(--btn-bg); padding: 8px 14px; margin-left: 8px; }
+  nav .nav-cta:hover { background: var(--btn-bg); opacity: 0.85; }
   @media (max-width: 480px) { nav a:not(.nav-cta) { display: none; } }
 
   /* Hero */
   .hero { padding: 104px 0 88px; }
-  h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 700; margin: 14px 0 22px; max-width: 13em; }
-  h1 .accent { color: var(--supporting); }
+  h1 { font-size: clamp(38px, 6vw, 56px); margin: 16px 0 22px; max-width: 14em; }
   .lede { font-size: 19px; color: var(--muted); max-width: 36em; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
   /* Sections */
-  h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin-top: 10px; max-width: 22em; }
+  h2 { margin-top: 12px; max-width: 22em; }
   .about { padding: 80px 0; border-top: 1px solid var(--rule); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
-  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; }
-  .card h3 { font-size: 18px; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 15.5px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
+  .card h3 { margin-bottom: 10px; }
+  .card p { color: var(--muted); }
 
-  /* Knotline: the navy band, so the knotline lockup sits on navy as in the product. */
+  /* Knotline: a Night band in both modes, carrying Knotline's own mark, wordmark (Manrope) and the Dark Tallhammer
+     wordmark as the endorsement. */
+  @font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+    font-weight: 200 800;
+    font-display: swap;
+  }
   .product {
-    padding: 88px 0; background: var(--band); color: var(--manila);
-    --muted: #C7CCD6; --rule: #2D4064; --mark-tile: var(--navy); --mark-ink: var(--manila); --signal: #F07A50;
+    padding: 88px 0; background: var(--night); color: #F4F4F5; border-block: 1px solid var(--rule);
+    --muted: #A8A9B0; --rule: #2E2E34; --accent: #FB923C; --btn-bg: #FFFFFF; --btn-fg: #000000;
+    --mark-tile: #1B2B48; --mark-ink: #F3EEE4; --signal: #F07A50;
   }
   .product-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
-  .lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--manila); }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-  .wordmark { font-weight: 500; font-size: 30px; letter-spacing: -0.015em; }
-  .endorse { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); margin-top: 3px; }
+  .lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #F3EEE4; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1; }
+  .wordmark { font-family: 'Manrope', 'Inter Variable', sans-serif; font-weight: 500; font-size: 36px; letter-spacing: -0.015em; }
+  .endorse { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muted); margin-left: 1px; }
+  .endorse :global(.wm) { margin-left: -3px; }
   .product h2 { margin-top: 28px; }
   .sub { color: var(--muted); margin: 16px 0 28px; font-size: 18px; max-width: 32em; }
-  .btn-band { background: var(--manila); color: var(--navy); border-color: var(--manila); }
-  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .btn-band { background: var(--btn-bg); color: var(--btn-fg); }
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .parts li {
-    padding: 16px 18px 16px 46px; border: 1px solid var(--rule); border-radius: 12px; position: relative; color: var(--muted);
+    padding: 16px 18px 16px 40px; border: 1px solid var(--rule); border-radius: 12px; position: relative;
+    color: var(--muted); background: #1C1C20;
   }
-  .parts li strong { color: var(--manila); }
+  .parts li strong { color: #F4F4F5; font-weight: 600; }
+  /* The period on its own as a bullet: the one use of orange here. */
   .parts li::before {
-    content: ''; position: absolute; left: 18px; top: 22px; width: 12px; height: 7px;
-    border-left: 2.4px solid var(--hemp); border-bottom: 2.4px solid var(--hemp); transform: rotate(-45deg);
+    content: ''; position: absolute; left: 18px; top: 26px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
   }
 
   /* Contact */
   .contact-sec { padding: 96px 0; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
   .sub-ink { color: var(--muted); margin-top: 16px; font-size: 18px; max-width: 26em; }
-  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 32px; }
+  .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 32px; }
   .hp { display: none; }
   input[type=email], input[type=text], textarea {
-    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper);
-    border: 1px solid var(--rule); border-radius: 10px; padding: 11px 14px;
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--rule); border-radius: 8px; padding: 11px 14px;
   }
-  input:focus, textarea:focus { outline: 2px solid var(--hemp); outline-offset: 1px; border-color: transparent; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   textarea { resize: vertical; min-height: 130px; }
   .contact { display: grid; gap: 14px; }
-  .contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
   .contact .btn { justify-self: start; cursor: pointer; }
   .opt { font-weight: 400; color: var(--muted); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .status { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+  .status { font-size: 13px; font-weight: 500; color: var(--muted); min-height: 1.4em; }
 
-  .foot { border-top: 1px solid var(--rule); padding: 28px 0; font-size: 14px; color: var(--muted); }
+  .foot { border-top: 1px solid var(--rule); padding: 24px 0; font-size: 13px; font-weight: 500; color: var(--muted); }
   .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .foot-row :global(.foot-logo) { color: var(--ink); }
+  .foot-row :global(.wm) { margin-left: -6px; }
 
   @media (max-width: 900px) {
     .hero { padding: 64px 0 56px; }
