@@ -1,28 +1,17 @@
 ---
 /**
  * The Tallhammer wordmark, from the brand kit's files (public/brand, Brand Kit v1_4). The kit says to use the files and
- * never retype the logo. The Light version (black, Hammer Orange period) shows on light grounds and the Dark version
- * (white, Ember period) on dark ones; `on="dark"` forces the Dark version on a dark band in either mode.
+ * never retype the logo. `on="dark"` (the default) shows the Dark version (white, Ember period) for dark sections;
+ * `on="light"` shows the Light version (black, Hammer Orange period) for light ones.
  * The files include one period of clear space on every side. Keep the letters at least 96 px wide: height >= 20.
  */
-interface Props { height?: number; on?: 'auto' | 'dark'; class?: string }
-const { height = 36, on = 'auto', class: className = '' } = Astro.props;
+interface Props { height?: number; on?: 'light' | 'dark'; class?: string }
+const { height = 36, on = 'dark', class: className = '' } = Astro.props;
 const width = Math.round((height * 1342.5) / 258);
+const src = on === 'light' ? '/brand/Tallhammer_Wordmark_Light_v1_0.svg' : '/brand/Tallhammer_Wordmark_Dark_v1_0.svg';
 ---
-<span class={`wm ${on === 'dark' ? 'wm-on-dark' : ''} ${className}`}>
-  <img class="wm-l" src="/brand/Tallhammer_Wordmark_Light_v1_0.svg" alt="Tallhammer" width={width} height={height} />
-  <img class="wm-d" src="/brand/Tallhammer_Wordmark_Dark_v1_0.svg" alt="Tallhammer" width={width} height={height} />
-</span>
+<span class={`wm ${className}`}><img src={src} alt="Tallhammer" width={width} height={height} /></span>
 <style>
   .wm { display: inline-flex; }
   .wm img { display: block; }
-  .wm-d { display: none !important; }
-  .wm-on-dark .wm-l { display: none !important; }
-  .wm-on-dark .wm-d { display: block !important; }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .wm-l { display: none !important; }
-    :global(:root:not([data-theme="light"])) .wm-d { display: block !important; }
-  }
-  :global(:root[data-theme="dark"]) .wm-l { display: none !important; }
-  :global(:root[data-theme="dark"]) .wm-d { display: block !important; }
 </style>

@@ -64,7 +64,7 @@ const parts = [
       </div>
     </section>
 
-    <section id="services" class="about">
+    <section id="services" class="about light">
       <div class="wrap">
         <p class="eyebrow">Product development</p>
         <h2>From first concept to a tested prototype and the drawing your supplier builds from.</h2>
@@ -80,7 +80,7 @@ const parts = [
       </div>
     </section>
 
-    <section class="how">
+    <section class="how light mist">
       <div class="wrap">
         <p class="eyebrow">How we work</p>
         <h2>One company for the product work and the system that records it.</h2>
@@ -100,10 +100,7 @@ const parts = [
         <div>
           <a class="lockup" href="https://knotline.io" aria-label="Knotline, at knotline.io">
             <Mark size={44} />
-            <span class="brand-text">
-              <span class="wordmark">knotline</span>
-              <span class="endorse">by <Wordmark height={20} on="dark" /></span>
-            </span>
+            <span class="wordmark">knotline</span>
           </a>
           <h2>Product data, tied down.</h2>
           <p class="sub">
@@ -120,7 +117,7 @@ const parts = [
       </div>
     </section>
 
-    <section id="contact" class="contact-sec">
+    <section id="contact" class="contact-sec light">
       <div class="wrap contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
@@ -214,20 +211,19 @@ const parts = [
 
   /* Sections */
   h2 { margin-top: 12px; max-width: 22em; }
-  .about { padding: 80px 0; border-top: 1px solid var(--rule); }
+  .about { padding: 88px 0; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
   .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
   .card h3 { margin-bottom: 10px; }
   .card p { color: var(--muted); }
   .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .svc-cta { margin-top: 32px; }
-  .how { padding: 80px 0; border-top: 1px solid var(--rule); }
+  .how { padding: 88px 0; }
   .value { border-top: 2px solid var(--ink); padding-top: 18px; }
   .value h3 { margin-bottom: 8px; }
   .value p { color: var(--muted); }
 
-  /* Knotline: a Night band in both modes, carrying Knotline's own mark, wordmark (Manrope) and the Dark Tallhammer
-     wordmark as the endorsement. */
+  /* Knotline: a dark band carrying Knotline's own mark and wordmark (Manrope). */
   @font-face {
     font-family: 'Manrope';
     src: url('/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
@@ -235,25 +231,21 @@ const parts = [
     font-display: swap;
   }
   .product {
-    padding: 88px 0; background: var(--night); color: #F4F4F5; border-block: 1px solid var(--rule);
-    --muted: #A8A9B0; --rule: #2E2E34; --accent: #FB923C; --btn-bg: #FFFFFF; --btn-fg: #000000;
+    padding: 88px 0;
     --mark-tile: #1B2B48; --mark-ink: #F3EEE4; --signal: #F07A50;
   }
   .product-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
   .lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #F3EEE4; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1; }
   .wordmark { font-family: 'Manrope', 'Inter Variable', sans-serif; font-weight: 500; font-size: 36px; letter-spacing: -0.015em; }
-  .endorse { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muted); margin-left: 1px; }
-  .endorse :global(.wm) { margin-left: -3px; }
   .product h2 { margin-top: 28px; }
   .sub { color: var(--muted); margin: 16px 0 28px; font-size: 18px; max-width: 32em; }
   .btn-band { background: var(--btn-bg); color: var(--btn-fg); }
   .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .parts li {
     padding: 16px 18px 16px 40px; border: 1px solid var(--rule); border-radius: 12px; position: relative;
-    color: var(--muted); background: #1C1C20;
+    color: var(--muted); background: var(--panel);
   }
-  .parts li strong { color: #F4F4F5; font-weight: 600; }
+  .parts li strong { color: var(--ink); font-weight: 600; }
   /* The period on its own as a bullet: the one use of orange here. */
   .parts li::before {
     content: ''; position: absolute; left: 18px; top: 26px; width: 7px; height: 7px; border-radius: 50%;

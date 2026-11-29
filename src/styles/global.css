@@ -3,8 +3,21 @@
 @import '@fontsource-variable/inter';
 
 /* Brand palette (Brand Kit v1_4): black and white do the work; orange is only ever the period or a small accent.
-   Hammer Orange #C2410C on light grounds, Ember #FB923C on dark ones (Hammer Orange is too dark to read on black). */
-:root {
+   The site has one fixed look, not a light and dark mode: dark sections (Night, the default) with light sections
+   mixed in (`.light`, white, and `.light.mist`). Each section sets its own tokens, so everything inside follows.
+   Ember #FB923C is the accent on dark, Hammer Orange #C2410C on light (Hammer Orange is too dark to read on black). */
+:root, .dark {
+  --bg: #111113;         /* Night */
+  --panel: #1C1C20;
+  --ink: #F4F4F5;
+  --muted: #A8A9B0;
+  --rule: #2E2E34;
+  --accent: #FB923C;     /* Ember */
+  --btn-bg: #FFFFFF;
+  --btn-fg: #000000;
+  color-scheme: dark;
+}
+.light {
   --bg: #FFFFFF;
   --panel: #F4F4F5;      /* Mist */
   --ink: #000000;        /* Black */
@@ -13,19 +26,10 @@
   --accent: #C2410C;     /* Hammer Orange */
   --btn-bg: #000000;
   --btn-fg: #FFFFFF;
-  --night: #111113;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111113; --panel: #1C1C20; --ink: #F4F4F5; --muted: #A8A9B0; --rule: #2E2E34; --accent: #FB923C;
-    --btn-bg: #FFFFFF; --btn-fg: #000000; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111113; --panel: #1C1C20; --ink: #F4F4F5; --muted: #A8A9B0; --rule: #2E2E34; --accent: #FB923C;
-  --btn-bg: #FFFFFF; --btn-fg: #000000; color-scheme: dark;
-}
+.light.mist { --bg: #F4F4F5; --panel: #FFFFFF; }
+:root, .dark, .light { background: var(--bg); color: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
