@@ -4,37 +4,24 @@ import Mark from '../components/Mark.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { WEB3FORMS_ACCESS_KEY } from '../site';
 
-const services = [
-  ['Product design', 'From a sketch or a problem statement to a product that can be built: concepts, mechanisms and parts, material and process choices, and design reviews.'],
-  ['Molded parts for softgoods', 'Buckles, clips, frames and other molded parts that attach to bags, straps and fabric, designed so the hard and soft parts fit and work together.'],
-  ['Prototyping and testing', 'Build it, try it, break it, improve it. Prototypes and hands-on testing that show what works before you commit to tooling.'],
-  ['3D CAD and drawings', 'Clean SOLIDWORKS models and assemblies, and clear drawings with tolerances that hold and files your factory can build from.'],
-];
-
-const values = [
-  ['Hands on', 'Every project is done by people who design, build and test physical products, and every tool we make is tried on real parts, assemblies and changes.'],
-  ['Built to be made', 'We design for the factory floor: parts and drawings that a supplier can quote and build without guessing.'],
-  ['Small and direct', 'You talk to the people doing the work. Questions get answered by someone who can fix the problem.'],
-];
-
-const parts = [
-  ['SOLIDWORKS add-in', 'Create, open, insert and save to Knotline without leaving CAD.'],
-  ['Web app', 'BOMs, revisions and engineering changes in the browser, for the whole team.'],
-  ['API', 'Connect Knotline to ERP, scripts and the rest of your tools.'],
-  ['Agent', 'A desktop agent that keeps CAD files, check-outs and revisions in step.'],
+const work = [
+  'Product design and development',
+  'Molded parts that interface with softgoods',
+  'Prototyping and testing',
+  '3D CAD and drawings',
 ];
 ---
 <Base
-  title="Tallhammer: product development and Knotline PLM"
-  description="Tallhammer is a product solutions company: product design and development, molded parts, prototyping and testing, CAD and drawings, and Knotline, a self-hosted PLM for engineering teams."
+  title="Tallhammer LLC"
+  description="Tallhammer LLC does product design and development and makes Knotline, a self-hosted PLM for engineering teams."
 >
   <header class="top">
     <div class="wrap top-row">
       <a href="/" class="brand" aria-label="Tallhammer home"><Wordmark height={36} /></a>
       <nav aria-label="Main">
-        <a href="#services">Services</a>
+        <a href="#about">About</a>
         <a href="#knotline">Knotline</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -43,77 +30,38 @@ const parts = [
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Tallhammer LLC</p>
-        <h1>Product solutions for the people who make things</h1>
-        <p class="lede">
-          Tallhammer helps companies design and build physical products. We take on product development work
-          directly, from design and molded parts to prototyping, testing and drawings, and we make Knotline, the PLM that keeps
-          that work under control.
-        </p>
-        <div class="offer">
-          <a class="offer-card" href="#services">
-            <span class="eyebrow">Services</span>
-            <strong>Product design and development</strong>
-            <span>Product design, molded parts, prototyping and testing, 3D CAD and drawings, for one part or a whole product.</span>
-          </a>
-          <a class="offer-card" href="#knotline">
-            <span class="eyebrow">Software</span>
-            <strong>Knotline PLM</strong>
-            <span>Revision-controlled BOMs, engineering changes and SOLIDWORKS, on a server only your team can reach.</span>
-          </a>
-        </div>
+        <h1>Product design, development and software for engineering teams</h1>
       </div>
     </section>
 
-    <section id="services" class="about light">
-      <div class="wrap">
-        <p class="eyebrow">Product development</p>
-        <h2>From first concept to a tested prototype and the drawing your supplier builds from.</h2>
-        <div class="grid grid4">
-          {services.map(([t, b]) => (
-            <article class="card">
-              <h3>{t}</h3>
-              <p>{b}</p>
-            </article>
-          ))}
+    <section id="about" class="about light">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <p class="body-lg">
+            Tallhammer is a small product design and development company. It works on physical products and makes
+            Knotline, a product lifecycle management system for engineering teams.
+          </p>
         </div>
-        <a class="btn btn-primary svc-cta" href="#contact">Talk to us about a project</a>
-      </div>
-    </section>
-
-    <section class="how light mist">
-      <div class="wrap">
-        <p class="eyebrow">How we work</p>
-        <h2>One company for the product work and the system that records it.</h2>
-        <div class="grid">
-          {values.map(([t, b]) => (
-            <article class="value">
-              <h3>{t}</h3>
-              <p>{b}</p>
-            </article>
-          ))}
-        </div>
+        <ul class="work">
+          {work.map((w) => <li>{w}</li>)}
+        </ul>
       </div>
     </section>
 
     <section id="knotline" class="product">
       <div class="wrap product-grid">
+        <a class="lockup" href="https://knotline.io" aria-label="Knotline, at knotline.io">
+          <Mark size={44} />
+          <span class="wordmark">knotline</span>
+        </a>
         <div>
-          <a class="lockup" href="https://knotline.io" aria-label="Knotline, at knotline.io">
-            <Mark size={44} />
-            <span class="wordmark">knotline</span>
-          </a>
-          <h2>Product data, tied down.</h2>
           <p class="sub">
-            Knotline is a self-hosted PLM: revision-controlled BOMs, engineering changes and SOLIDWORKS, on a server
-            inside your private network. It's in private alpha with a small group of engineering teams.
+            Knotline is a self-hosted PLM: revision-controlled BOMs and engineering changes, with a SOLIDWORKS add-in,
+            a web app, an API and a desktop agent. It's in private alpha.
           </p>
-          <a class="btn btn-band" href="https://knotline.io">Learn more at knotline.io</a>
+          <a class="link" href="https://knotline.io">knotline.io</a>
         </div>
-        <ul class="parts">
-          {parts.map(([t, b]) => (
-            <li><strong>{t}.</strong> {b}</li>
-          ))}
-        </ul>
       </div>
     </section>
 
@@ -121,11 +69,7 @@ const parts = [
       <div class="wrap contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>Tell us what you're building.</h2>
-          <p class="sub-ink">
-            A product you want to develop, a question about Knotline, or anything else. We read every message and reply by
-            email.
-          </p>
+          <p class="body-lg">Send a message and we'll reply by email.</p>
         </div>
         <div class="panel">
           <form class="contact" id="contact-form" action="https://api.web3forms.com/submit" method="post">
@@ -184,44 +128,30 @@ const parts = [
 
 <style>
   /* Header */
-  .top {
-    position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule);
-  }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
   /* The wordmark file carries its own clear space, so pull it back to line up with the page edge. */
   .brand { display: inline-flex; align-items: center; text-decoration: none; margin-left: -7px; }
   nav { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; }
-  nav a { text-decoration: none; color: var(--ink); padding: 8px 10px; border-radius: 6px; }
-  nav a:hover { background: var(--panel); }
-  nav .nav-cta { color: var(--btn-fg); background: var(--btn-bg); padding: 8px 14px; margin-left: 8px; }
-  nav .nav-cta:hover { background: var(--btn-bg); opacity: 0.85; }
-  @media (max-width: 480px) { nav a:not(.nav-cta) { display: none; } }
+  nav a { text-decoration: none; color: var(--muted); padding: 8px 10px; border-radius: 6px; }
+  nav a:hover { color: var(--ink); background: var(--panel); }
+  @media (max-width: 480px) { nav a:not(:last-child) { display: none; } }
 
   /* Hero */
-  .hero { padding: 104px 0 88px; }
-  h1 { font-size: clamp(38px, 6vw, 56px); margin: 16px 0 22px; max-width: 14em; }
-  .lede { font-size: 19px; color: var(--muted); max-width: 36em; }
-  .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; max-width: 880px; }
-  .offer-card {
-    display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 12px;
-    text-decoration: none; color: var(--muted); transition: border-color 0.15s ease;
-  }
-  .offer-card strong { font-size: 19px; font-weight: 600; color: var(--ink); }
-  .offer-card:hover { border-color: var(--ink); }
+  .hero { padding: 88px 0 80px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); margin-top: 16px; max-width: 16em; }
 
-  /* Sections */
-  h2 { margin-top: 12px; max-width: 22em; }
-  .about { padding: 88px 0; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
-  .card h3 { margin-bottom: 10px; }
-  .card p { color: var(--muted); }
-  .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .svc-cta { margin-top: 32px; }
-  .how { padding: 88px 0; }
-  .value { border-top: 2px solid var(--ink); padding-top: 18px; }
-  .value h3 { margin-bottom: 8px; }
-  .value p { color: var(--muted); }
+  /* About */
+  .about { padding: 72px 0; }
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+  .body-lg { font-size: 19px; margin-top: 14px; max-width: 32em; }
+  .work { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .work li { padding: 14px 0 14px 22px; border-bottom: 1px solid var(--rule); position: relative; font-weight: 500; }
+  /* The period on its own as a bullet. */
+  .work li::before {
+    content: ''; position: absolute; left: 2px; top: 23px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+  }
 
   /* Knotline: a dark band carrying Knotline's own mark and wordmark (Manrope). */
   @font-face {
@@ -230,32 +160,16 @@ const parts = [
     font-weight: 200 800;
     font-display: swap;
   }
-  .product {
-    padding: 88px 0;
-    --mark-tile: #1B2B48; --mark-ink: #F3EEE4; --signal: #F07A50;
-  }
-  .product-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .product { padding: 72px 0; --mark-tile: #1B2B48; --mark-ink: #F3EEE4; --signal: #F07A50; }
+  .product-grid { display: grid; gap: 20px; justify-items: start; }
   .lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #F3EEE4; }
   .wordmark { font-family: 'Manrope', 'Inter Variable', sans-serif; font-weight: 500; font-size: 36px; letter-spacing: -0.015em; }
-  .product h2 { margin-top: 28px; }
-  .sub { color: var(--muted); margin: 16px 0 28px; font-size: 18px; max-width: 32em; }
-  .btn-band { background: var(--btn-bg); color: var(--btn-fg); }
-  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .parts li {
-    padding: 16px 18px 16px 40px; border: 1px solid var(--rule); border-radius: 12px; position: relative;
-    color: var(--muted); background: var(--panel);
-  }
-  .parts li strong { color: var(--ink); font-weight: 600; }
-  /* The period on its own as a bullet: the one use of orange here. */
-  .parts li::before {
-    content: ''; position: absolute; left: 18px; top: 26px; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent);
-  }
+  .sub { color: var(--muted); margin: 4px 0 14px; font-size: 18px; max-width: 34em; }
+  .link { color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--accent); }
 
   /* Contact */
-  .contact-sec { padding: 96px 0; }
+  .contact-sec { padding: 72px 0 88px; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
-  .sub-ink { color: var(--muted); margin-top: 16px; font-size: 18px; max-width: 26em; }
   .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 32px; }
   .hp { display: none; }
   input[type=email], input[type=text], textarea {
@@ -276,13 +190,11 @@ const parts = [
   .foot-row :global(.wm) { margin-left: -6px; }
 
   @media (max-width: 900px) {
-    .hero { padding: 64px 0 56px; }
-    .grid { grid-template-columns: 1fr; }
-    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .product-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 56px 0 48px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   }
   @media (max-width: 600px) {
-    .row2, .offer, .grid4 { grid-template-columns: 1fr; }
+    .row2 { grid-template-columns: 1fr; }
     .panel { padding: 24px 20px; }
   }
 </style>
