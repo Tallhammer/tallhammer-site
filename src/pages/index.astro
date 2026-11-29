@@ -4,10 +4,17 @@ import Mark from '../components/Mark.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { WEB3FORMS_ACCESS_KEY } from '../site';
 
+const services = [
+  ['Design engineering', 'From a sketch or a problem statement to a product that can be built: concepts, mechanism and part design, material and process choices, and design reviews.'],
+  ['Softgoods engineering', 'Bags, cases, straps and other sewn products, engineered with the same rigor as hard parts: patterns, materials, construction details and hardware.'],
+  ['3D CAD', 'Clean, well-structured SOLIDWORKS models and assemblies that the next engineer can open, understand and change.'],
+  ['Drawings', 'Clear part and assembly drawings with tolerances that hold, and files your factory can build from.'],
+];
+
 const values = [
-  ['Built for engineers', 'We make tools for the people who design and build physical products, and we test them on real parts, assemblies and engineering changes.'],
-  ['Your data stays yours', 'Our software runs on servers our customers own, inside their own network. Designs never sit on someone else\'s cloud.'],
-  ['Small and direct', 'You talk to the people who write the software. Questions get answered by someone who can fix the problem.'],
+  ['Engineers first', 'Every project is done by engineers who design physical products, and every tool we build is tested on real parts, assemblies and changes.'],
+  ['Built to be made', 'We design for the factory floor: parts, sewn goods and drawings that a supplier can quote and build without guessing.'],
+  ['Small and direct', 'You talk to the people doing the work. Questions get answered by someone who can fix the problem.'],
 ];
 
 const parts = [
@@ -18,14 +25,14 @@ const parts = [
 ];
 ---
 <Base
-  title="Tallhammer: software for engineering teams"
-  description="Tallhammer makes software for engineering teams, including Knotline, a self-hosted PLM with a SOLIDWORKS add-in, web app, API and agent."
+  title="Tallhammer: engineering services and Knotline PLM"
+  description="Tallhammer is an engineering solutions company: design engineering, softgoods, CAD and drawings, and Knotline, a self-hosted PLM for engineering teams."
 >
   <header class="top">
     <div class="wrap top-row">
       <a href="/" class="brand" aria-label="Tallhammer home"><Wordmark height={36} /></a>
       <nav aria-label="Main">
-        <a href="#about">About</a>
+        <a href="#services">Services</a>
         <a href="#knotline">Knotline</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
@@ -36,25 +43,49 @@ const parts = [
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Tallhammer LLC</p>
-        <h1>Software for the people who make things</h1>
+        <h1>Engineering solutions for the people who make things</h1>
         <p class="lede">
-          Tallhammer builds tools for engineering teams. Our first product is Knotline, product lifecycle management
-          that keeps parts, BOMs and engineering changes in one record, on a server only your team can reach.
+          Tallhammer helps companies design and build physical products. We take on engineering work directly, from
+          design and softgoods to CAD and drawings, and we make Knotline, the PLM that keeps that work under control.
         </p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://knotline.io">Visit knotline.io</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <div class="offer">
+          <a class="offer-card" href="#services">
+            <span class="eyebrow">Services</span>
+            <strong>Engineering consulting</strong>
+            <span>Design engineering, softgoods, 3D CAD and drawings, for one part or a whole product.</span>
+          </a>
+          <a class="offer-card" href="#knotline">
+            <span class="eyebrow">Software</span>
+            <strong>Knotline PLM</strong>
+            <span>Revision-controlled BOMs, engineering changes and SOLIDWORKS, on a server only your team can reach.</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="about">
+    <section id="services" class="about">
       <div class="wrap">
-        <p class="eyebrow">Who we are</p>
-        <h2>A small company with a narrow focus: engineering data done properly.</h2>
+        <p class="eyebrow">Engineering services</p>
+        <h2>Engineering help, from first concept to the drawing your supplier builds from.</h2>
+        <div class="grid grid4">
+          {services.map(([t, b]) => (
+            <article class="card">
+              <h3>{t}</h3>
+              <p>{b}</p>
+            </article>
+          ))}
+        </div>
+        <a class="btn btn-primary svc-cta" href="#contact">Talk to us about a project</a>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="wrap">
+        <p class="eyebrow">How we work</p>
+        <h2>One company for the engineering and the system that records it.</h2>
         <div class="grid">
           {values.map(([t, b]) => (
-            <article class="card">
+            <article class="value">
               <h3>{t}</h3>
               <p>{b}</p>
             </article>
@@ -92,9 +123,9 @@ const parts = [
       <div class="wrap contact-grid">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>Write to us.</h2>
+          <h2>Tell us what you're building.</h2>
           <p class="sub-ink">
-            Questions about Tallhammer or Knotline, partnerships, or anything else. We read every message and reply by
+            An engineering project, a question about Knotline, or anything else. We read every message and reply by
             email.
           </p>
         </div>
@@ -172,7 +203,13 @@ const parts = [
   .hero { padding: 104px 0 88px; }
   h1 { font-size: clamp(38px, 6vw, 56px); margin: 16px 0 22px; max-width: 14em; }
   .lede { font-size: 19px; color: var(--muted); max-width: 36em; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; max-width: 880px; }
+  .offer-card {
+    display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 12px;
+    text-decoration: none; color: var(--muted); transition: border-color 0.15s ease;
+  }
+  .offer-card strong { font-size: 19px; font-weight: 600; color: var(--ink); }
+  .offer-card:hover { border-color: var(--ink); }
 
   /* Sections */
   h2 { margin-top: 12px; max-width: 22em; }
@@ -181,6 +218,12 @@ const parts = [
   .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
   .card h3 { margin-bottom: 10px; }
   .card p { color: var(--muted); }
+  .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .svc-cta { margin-top: 32px; }
+  .how { padding: 80px 0; border-top: 1px solid var(--rule); }
+  .value { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .value h3 { margin-bottom: 8px; }
+  .value p { color: var(--muted); }
 
   /* Knotline: a Night band in both modes, carrying Knotline's own mark, wordmark (Manrope) and the Dark Tallhammer
      wordmark as the endorsement. */
@@ -242,10 +285,11 @@ const parts = [
   @media (max-width: 900px) {
     .hero { padding: 64px 0 56px; }
     .grid { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .product-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   }
   @media (max-width: 600px) {
-    .row2 { grid-template-columns: 1fr; }
+    .row2, .offer, .grid4 { grid-template-columns: 1fr; }
     .panel { padding: 24px 20px; }
   }
 </style>

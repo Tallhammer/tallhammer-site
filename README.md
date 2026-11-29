@@ -1,6 +1,6 @@
 # tallhammer.com
 
-Tallhammer's company page: a static [Astro](https://astro.build) site, deployed to GitHub Pages on every push to
+Tallhammer's company page (engineering services and Knotline): a static [Astro](https://astro.build) site, deployed to GitHub Pages on every push to
 `main` (`.github/workflows/deploy.yml`) and served at https://tallhammer.com. Set up the same way as
 [knotline-site](https://github.com/Tallhammer/knotline-site).
 
