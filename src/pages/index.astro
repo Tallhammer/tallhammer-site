@@ -5,14 +5,14 @@ import Wordmark from '../components/Wordmark.astro';
 import { WEB3FORMS_ACCESS_KEY } from '../site';
 
 const services = [
-  ['Design engineering', 'From a sketch or a problem statement to a product that can be built: concepts, mechanism and part design, material and process choices, and design reviews.'],
-  ['Softgoods engineering', 'Bags, cases, straps and other sewn products, engineered with the same rigor as hard parts: patterns, materials, construction details and hardware.'],
-  ['3D CAD', 'Clean, well-structured SOLIDWORKS models and assemblies that the next engineer can open, understand and change.'],
-  ['Drawings', 'Clear part and assembly drawings with tolerances that hold, and files your factory can build from.'],
+  ['Product design', 'From a sketch or a problem statement to a product that can be built: concepts, mechanisms and parts, material and process choices, and design reviews.'],
+  ['Softgoods design', 'Bags, cases, straps and other sewn products, developed with the same rigor as hard parts: patterns, materials, construction details and hardware.'],
+  ['Prototyping and testing', 'Build it, try it, break it, improve it. Prototypes and hands-on testing that show what works before you commit to tooling.'],
+  ['3D CAD and drawings', 'Clean SOLIDWORKS models and assemblies, and clear drawings with tolerances that hold and files your factory can build from.'],
 ];
 
 const values = [
-  ['Engineers first', 'Every project is done by engineers who design physical products, and every tool we build is tested on real parts, assemblies and changes.'],
+  ['Hands on', 'Every project is done by people who design, build and test physical products, and every tool we make is tried on real parts, assemblies and changes.'],
   ['Built to be made', 'We design for the factory floor: parts, sewn goods and drawings that a supplier can quote and build without guessing.'],
   ['Small and direct', 'You talk to the people doing the work. Questions get answered by someone who can fix the problem.'],
 ];
@@ -25,8 +25,8 @@ const parts = [
 ];
 ---
 <Base
-  title="Tallhammer: engineering services and Knotline PLM"
-  description="Tallhammer is an engineering solutions company: design engineering, softgoods, CAD and drawings, and Knotline, a self-hosted PLM for engineering teams."
+  title="Tallhammer: product development and Knotline PLM"
+  description="Tallhammer is a product solutions company: product design and development, softgoods, prototyping and testing, CAD and drawings, and Knotline, a self-hosted PLM for engineering teams."
 >
   <header class="top">
     <div class="wrap top-row">
@@ -43,16 +43,17 @@ const parts = [
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Tallhammer LLC</p>
-        <h1>Engineering solutions for the people who make things</h1>
+        <h1>Product solutions for the people who make things</h1>
         <p class="lede">
-          Tallhammer helps companies design and build physical products. We take on engineering work directly, from
-          design and softgoods to CAD and drawings, and we make Knotline, the PLM that keeps that work under control.
+          Tallhammer helps companies design and build physical products. We take on product development work
+          directly, from design and softgoods to prototyping, testing and drawings, and we make Knotline, the PLM that keeps
+          that work under control.
         </p>
         <div class="offer">
           <a class="offer-card" href="#services">
             <span class="eyebrow">Services</span>
-            <strong>Engineering consulting</strong>
-            <span>Design engineering, softgoods, 3D CAD and drawings, for one part or a whole product.</span>
+            <strong>Product design and development</strong>
+            <span>Product design, softgoods, prototyping and testing, 3D CAD and drawings, for one part or a whole product.</span>
           </a>
           <a class="offer-card" href="#knotline">
             <span class="eyebrow">Software</span>
@@ -65,8 +66,8 @@ const parts = [
 
     <section id="services" class="about">
       <div class="wrap">
-        <p class="eyebrow">Engineering services</p>
-        <h2>Engineering help, from first concept to the drawing your supplier builds from.</h2>
+        <p class="eyebrow">Product development</p>
+        <h2>From first concept to a tested prototype and the drawing your supplier builds from.</h2>
         <div class="grid grid4">
           {services.map(([t, b]) => (
             <article class="card">
@@ -82,7 +83,7 @@ const parts = [
     <section class="how">
       <div class="wrap">
         <p class="eyebrow">How we work</p>
-        <h2>One company for the engineering and the system that records it.</h2>
+        <h2>One company for the product work and the system that records it.</h2>
         <div class="grid">
           {values.map(([t, b]) => (
             <article class="value">
@@ -125,7 +126,7 @@ const parts = [
           <p class="eyebrow">Contact</p>
           <h2>Tell us what you're building.</h2>
           <p class="sub-ink">
-            An engineering project, a question about Knotline, or anything else. We read every message and reply by
+            A product you want to develop, a question about Knotline, or anything else. We read every message and reply by
             email.
           </p>
         </div>
