@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Mark from '../components/Mark.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { WEB3FORMS_ACCESS_KEY } from '../site';
 
@@ -52,8 +51,7 @@ const work = [
     <section id="knotline" class="product">
       <div class="wrap product-grid">
         <a class="lockup" href="https://knotline.io" aria-label="Knotline, at knotline.io">
-          <Mark size={44} />
-          <span class="wordmark">knotline</span>
+          <img src="/brand/Knotline_Lockup_Dark_v1_0.svg" alt="Knotline" width="206" height="32" />
         </a>
         <div>
           <p class="sub">
@@ -153,17 +151,11 @@ const work = [
     background: var(--accent);
   }
 
-  /* Knotline: a dark band carrying Knotline's own mark and wordmark (Manrope). */
-  @font-face {
-    font-family: 'Manrope';
-    src: url('/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
-    font-weight: 200 800;
-    font-display: swap;
-  }
-  .product { padding: 72px 0; --mark-tile: #1B2B48; --mark-ink: #F3EEE4; --signal: #F07A50; }
+  /* Knotline: a dark band carrying Knotline's lockup file (public/brand), used as is. */
+  .product { padding: 72px 0; }
   .product-grid { display: grid; gap: 20px; justify-items: start; }
-  .lockup { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #F3EEE4; }
-  .wordmark { font-family: 'Manrope', 'Inter Variable', sans-serif; font-weight: 500; font-size: 36px; letter-spacing: -0.015em; }
+  .lockup { display: inline-flex; }
+  .lockup img { display: block; width: 206px; height: auto; }
   .sub { color: var(--muted); margin: 4px 0 14px; font-size: 18px; max-width: 34em; }
   .link { color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--accent); }
 
